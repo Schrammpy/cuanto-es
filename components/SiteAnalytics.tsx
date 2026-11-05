@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Script from "next/script";
-import { usePathname } from "next/navigation";
 import { Analytics } from "@vercel/analytics/react";
 
-// Identificador existente de CuantoEs (NO crear una propiedad nueva para este paso).
+// Propiedad GA4 existente de CuantoEs. No crear ni cambiar la propiedad.
 const GA_ID = "G-VNDCH7QL6Q";
 
 function isCalificaPath(pathname: string): boolean {
@@ -17,68 +15,36 @@ function isCalificaPath(pathname: string): boolean {
   );
 }
 
-type GaWindow = Window & {
-  dataLayer?: unknown[];
-  gtag?: (...args: unknown[]) => void;
-  __cuantoEsGaInitialized?: boolean;
-  "ga-disable-G-VNDCH7QL6Q"?: boolean;
-};
-
 export default function SiteAnalytics() {
-  const pathname = usePathname();
-  const trackedPath = useRef<string | null>(null);
-  const excluded = isCalificaPath(pathname ?? "");
-
-  useEffect(() => {
-    const w = window as GaWindow;
-    // Impide envios adicionales de la etiqueta cuando se navega hacia Califica.
-    // Google Analytics requiere, ademas, desactivar los pageviews por cambios
-    // de historial en Administrar > Flujos de datos > Medicion mejorada.
-    w["ga-disable-G-VNDCH7QL6Q"] = excluded;
-
-    if (excluded) {
-      trackedPath.current = null;
-      return;
-    }
-
-    w.dataLayer = w.dataLayer || [];
-    if (!w.gtag) {
-      w.gtag = (...args: unknown[]) => {
-        w.dataLayer?.push(args);
-      };
-    }
-
-    if (!w.__cuantoEsGaInitialized) {
-      w.gtag("js", new Date());
-      // El page_view automatico se deshabilita para controlar las rutas.
-      w.gtag("config", GA_ID, { send_page_view: false });
-      w.__cuantoEsGaInitialized = true;
-    }
-
-    // Una vista por cambio real de ruta. No registra paginas de Califica.
-    // Mantiene los parametros de campana de la URL en la pagina de destino.
-    const currentUrl = window.location.href.split("#")[0];
-    if (trackedPath.current === currentUrl) return;
-    trackedPath.current = currentUrl;
-
-    w.gtag("event", "page_view", {
-      send_to: GA_ID,
-      page_location: currentUrl,
-      page_title: document.title,
-    });
-  }, [excluded, pathname]);
-
   return (
     <>
-      {/* La etiqueta NO se carga si alguien llega directamente a Califica. */}
-      {!excluded && (
-        <Script
-          id="cuantoes-ga4-script"
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
-        />
-      )}
+      {/*
+        Restaurar la etiqueta GA4 estandar.
+        Los comandos se guardan como `arguments`, no como arrays construidos
+        manualmente. `config` emite el page_view inicial automaticamente.
+        Para navegacion SPA, habilitar medicion mejorada de cambios de historial
+        en el flujo web de GA4.
 
+        Durante esta recuperacion, GA4 mide tambien las rutas Califica;
+        se pueden excluir en los informes por la dimension de ruta.
+      */}
+      <Script id="cuantoes-ga4-init" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag('js', new Date());
+          window.gtag('config', '${GA_ID}');
+        `}
+      </Script>
+      <Script
+        id="cuantoes-ga4-script"
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+        strategy="afterInteractive"
+      />
+
+      {/* Vercel Analytics: comportamiento original intacto. */}
       <Analytics
         beforeSend={(event) => {
           try {
