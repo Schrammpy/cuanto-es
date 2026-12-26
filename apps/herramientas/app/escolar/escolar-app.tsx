@@ -151,7 +151,7 @@ export default function EscolarApp() {
           <label htmlFor="password">Contraseña</label><input id="password" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required />
           {authError && <p className="error" role="alert">{authError}</p>}
           <button className="primary full" disabled={busy}>{busy ? 'Ingresando…' : 'Iniciar sesión'}</button>
-        </form><p className="note">¿Todavía no tenés una cuenta? Contactá con CuantoEs para activar tu transporte.</p></section>
+        </form><p className="note"><a href="/escolar/recuperar" style={{color: 'var(--blue-dark)', fontWeight: 700}}>¿Olvidaste tu contraseña?</a></p><p className="note">¿Todavía no tenés una cuenta? Contactá con CuantoEs para activar tu transporte.</p></section>
       </main> :
       <main className="dashboard">
         {authError && <p className="error" role="alert">{authError}</p>}
