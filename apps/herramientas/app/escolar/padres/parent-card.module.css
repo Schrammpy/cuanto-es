@@ -1,0 +1,37 @@
+/* Entrega 12: annual card. Styles remain local to the private family portal. */
+.annual { margin-bottom: 18px; min-width: 0; padding: 20px; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.heading > div { min-width: 0; }
+.heading h2 { margin: 5px 0 0; text-transform: none; }
+.heading button { flex-shrink: 0; }
+.hint { color: var(--muted); font-size: .87rem; margin: 0 0 14px; }
+.empty { color: var(--muted); margin: 8px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; align-items: stretch; }
+.month { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; width: 100%; min-height: 125px; padding: 11px 10px; border: 1px solid #dce4ef; border-radius: 12px; background: #f7f9fc; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
+.monthName { font-size: .95rem; font-weight: 800; text-transform: capitalize; }
+.badge { max-width: 100%; white-space: normal; font-size: .72rem; padding: 4px 6px; }
+.amount { display: flex; flex-direction: column; gap: 0; font-size: .88rem; line-height: 1.3; max-width: 100%; }
+.amount small { color: var(--muted); font-size: .71rem; }
+.amount strong { font-weight: 800; overflow-wrap: anywhere; }
+.paid { background: #ecfdf3; border-color: #b6dfc6; }
+.paid .amount strong { color: #166534; }
+.pending { background: #f7f9fc; border-color: #dce4ef; }
+.partial { background: #fffbeb; border-color: #f1d59b; }
+.overdue { background: #fff1f2; border-color: #fecdd3; }
+.overdue .amount strong { color: #9f1239; }
+.cancelled { background: #f3f4f6; border-color: #dce1e7; }
+.cancelText { font-size: .78rem; color: var(--muted); }
+.reviewFlag { font-size: .72rem; font-weight: 700; color: #854d0e; }
+.monthAction { margin-top: auto; font-size: .73rem; color: var(--blue-dark); font-weight: 700; }
+.month:hover:not(:disabled) { border-color: #7da9f5; }
+.month.selected { outline: 2px solid var(--blue); outline-offset: -2px; }
+.month:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.month:disabled { cursor: not-allowed; opacity: .75; }
+.detail { margin-bottom: 18px; scroll-margin-top: 12px; }
+.detail h2::first-letter { text-transform: uppercase; }
+.detailStatus { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .82rem; margin-bottom: 10px; }
+.detail .heading h2:focus { outline: none; }
+.detail .heading h2:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }
+@media (max-width: 780px) { .grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (max-width: 640px) { .annual { padding: 16px; } .grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; } }
+@media (max-width: 480px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .month { padding: 10px; min-height: 112px; } .heading { gap: 8px; flex-wrap: wrap; } }

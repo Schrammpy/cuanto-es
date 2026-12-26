@@ -1,0 +1,22 @@
+.login{width:min(440px,100%)}
+.admin{max-width:960px}
+.account{margin-top:5px!important;overflow-wrap:anywhere;font-size:.8rem}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.link{color:var(--blue-dark);font-weight:700;padding:9px 6px;text-decoration:none}
+.link:hover{text-decoration:underline}
+.actionCard{margin:0 0 18px;border-color:#b8d0f6}
+.fieldset{padding:0;margin:0;border:0;min-width:0}
+.fieldset textarea{display:block;width:100%;resize:vertical;min-height:80px;border:1px solid #c9d5e5;border-radius:10px;padding:11px 13px;font:inherit;color:var(--ink);background:white}
+.fieldset textarea:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.fieldset :global(.installment-preview){margin-top:14px}
+.business{border-top:1px solid var(--line);margin-top:14px;padding-top:16px;overflow-wrap:anywhere}
+.businessTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.business h3{font-size:1.03rem;margin:0 0 3px}
+.business p{margin:0;font-size:.86rem}
+.subscription{display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right;min-width:130px}
+.subscription :global(.payment-badge){align-self:flex-end}
+.subscription small{font-size:.73rem}
+.business .toolbar{margin:0 0 4px}
+.history{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.history p{white-space:pre-wrap;margin:0;font-size:.9rem}
+@media(max-width:640px){.admin .toolbar{gap:6px}.admin>.toolbar>button{flex:1}.businessTop{flex-direction:column;gap:8px}.subscription{min-width:0;align-items:flex-start;text-align:left}.subscription :global(.payment-badge){align-self:flex-start}.business .toolbar button{flex:1 1 42%}.actionCard{padding:16px}}
