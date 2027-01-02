@@ -1,0 +1,5 @@
+.panel{margin:0 0 16px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}
+.intro{min-width:0}.intro h2{font-size:1.14rem;margin:4px 0 4px}.intro p{font-size:.88rem;margin:0}
+.form{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin:0}.form button{min-height:44px;white-space:normal}.month{min-width:165px}.month label{font-size:.82rem;margin:0 0 5px}.month input{min-height:44px}
+.note,.result,.panel>p{grid-column:1/-1;margin:0}.result a{color:var(--blue-dark);font-weight:700;text-decoration:underline}.panel .note{font-size:.8rem}
+@media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr);padding:17px;gap:12px}.form{align-items:stretch;flex-direction:column}.form button,.month,.month input{width:100%;min-width:0}.intro h2{font-size:1.1rem}}

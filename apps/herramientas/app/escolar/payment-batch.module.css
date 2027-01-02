@@ -1,0 +1,36 @@
+/* Only the Escolar payment center. No changes to public-site styles. */
+.summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 0 14px; }
+.metric { background:#f5f7fb; border:1px solid #e0e7ef; border-radius:11px; padding:11px; min-width:0; }
+.metric span { display:block; color:var(--muted); font-size:.76rem; }
+.metric strong { display:block; font-size:1rem; overflow-wrap:anywhere; margin-top:4px; }
+.overdue { display:inline-block; color:#9f1239; font-size:.75rem; font-weight:700; }
+.modeBar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.modeBar p { margin:0; font-size:.85rem; color:var(--muted); }
+.selectionBar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0; }
+.selectionBar button { min-height:44px; }
+.batchRow { display:grid; grid-template-columns:38px minmax(0,1fr) minmax(78px,auto); align-items:center; column-gap:9px; padding:11px 8px; border-top:1px solid var(--line); border-radius:7px; }
+.batchRow.checked { background:#eff6ff; }
+.batchRow label { display:flex; align-items:center; margin:0; min-width:0; min-height:44px; cursor:pointer; font-weight:400; }
+.batchRow input[type=checkbox] { width:23px; height:23px; min-height:0; margin:0 auto; padding:0; accent-color:var(--blue); cursor:pointer; }
+.batchRow label strong { display:block; font-size:.96rem; overflow-wrap:anywhere; }
+.personDetails { color:var(--muted); font-size:.76rem; display:block; overflow-wrap:anywhere; }
+.balance { text-align:right; font-size:.86rem; min-width:0; overflow-wrap:anywhere; }
+.balance small { display:block; color:var(--muted); }
+.actionBar { position:sticky; bottom:8px; z-index:3; background:#fff; border:1px solid #b9d1f8; border-radius:13px; padding:12px; margin-top:12px; box-shadow:0 4px 18px #17243b20; }
+.actionBarTop { display:flex; flex-wrap:wrap; gap:6px; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.actionBarTop span { font-size:.83rem; color:var(--muted); }
+.actions { display:flex; flex-wrap:wrap; gap:8px; }
+.actions > * { flex:1 1 160px; }
+.previewRows { margin:12px 0; max-height:320px; overflow-y:auto; padding-right:4px; }
+.previewRow { display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:.88rem; }
+.previewRow span { min-width:0; overflow-wrap:anywhere; }
+.previewRow strong { flex-shrink:0; }
+.message { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.9rem; }
+@media(max-width:640px) {
+  .summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .batchRow { grid-template-columns:31px minmax(0,1fr) minmax(76px,auto); column-gap:6px; padding:9px 3px; }
+  .batchRow label strong { font-size:.9rem; }
+  .balance { font-size:.8rem; }
+  .actionBar { bottom:4px; padding:9px; }
+  .actions > * { flex-basis:100%; }
+}
